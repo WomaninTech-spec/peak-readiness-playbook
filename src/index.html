@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peak Readiness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Une salle de contrôle : panneaux acier, encre noire, rouge alarme pour ce qui n'est pas OK */
+:root{--bg:#d5dbe0;--panel:#fff;--ink:#0b0d0f;--soft:#4a5560;--line:#c3cad1;--red:#d0231a;--amber:#a86400;--ok:#2d7a4f;--accent:#1f4e79}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16191c;--panel:#1f2327;--ink:#eef1f3;--soft:#a7b1ba;--line:#2e343a;--red:#ff5b4f;--amber:#f0a530;--ok:#5cc28a;--accent:#7fb2e5;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#16191c;--panel:#1f2327;--ink:#eef1f3;--soft:#a7b1ba;--line:#2e343a;--red:#ff5b4f;--amber:#f0a530;--ok:#5cc28a;--accent:#7fb2e5;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .in,main{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-block:10px}
+.brand{font:700 18px "Inter Tight",sans-serif}
+.date{color:var(--soft);font-size:13px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:6px 12px;text-decoration:none;color:var(--ink);border:1px solid transparent;font-weight:500;font-size:14px}
+nav.tabs a[aria-current=page]{border-color:var(--ink)}
+main{padding-block:28px 60px}
+h2.big{font:700 clamp(26px,3.6vw,40px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h3{font:600 18px/1.2 "Inter Tight",sans-serif;margin:0}
+.lead{color:var(--soft);max-width:75ch;margin:0}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.counts div{background:var(--panel);padding:14px 16px}
+.counts b{display:block;font:700 34px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.counts span{color:var(--soft);font-size:13px}
+.counts .red b{color:var(--red)}
+section.board{background:var(--panel);border:1px solid var(--line);margin-top:22px}
+section.board>header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line)}
+.hint{color:var(--soft);font-size:13px}
+.row{display:grid;grid-template-columns:28px 104px minmax(0,1fr) minmax(0,.9fr);gap:6px 14px;padding:12px 18px;border-top:1px solid var(--line);align-items:start}
+section.board>header+.row{border-top:none}
+.row input{width:18px;height:18px;margin-top:3px;accent-color:var(--red)}
+.st{font-size:13px;font-weight:600;white-space:nowrap}
+.st i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.alert{color:var(--red)}.alert i{background:var(--red)}
+.warn{color:var(--amber)}.warn i{background:var(--amber)}
+.ok{color:var(--ok)}.ok i{background:var(--ok)}
+.wait{color:var(--soft)}.wait i{background:var(--soft)}
+.t a{color:var(--ink);font-weight:600;text-decoration:none}.t a:hover{text-decoration:underline}
+.t small{display:block;color:var(--soft);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.why{color:var(--soft);font-size:14px}
+.row.done .t,.row.done .why,.row.done .src{opacity:.45}
+.row.item{grid-template-columns:28px 44px minmax(0,1fr) minmax(0,.45fr)}
+.code{font:600 13px ui-monospace,Consolas,monospace;color:var(--soft);padding-top:2px}
+.src{display:flex;flex-direction:column;gap:2px;font-size:13px}
+.tag{font-size:11px;font-weight:600;padding:0 6px;border:1px solid var(--line)}
+.tag.S{color:var(--ok);border-color:var(--ok)}.tag.I{color:var(--amber);border-color:var(--amber)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+ul.links{list-style:none;margin:0;padding:6px 18px 14px}
+ul.links li{padding:8px 0;border-top:1px solid var(--line)}ul.links li:first-child{border-top:none}
+ul.links a{color:var(--ink);font-weight:600}
+ul.links span{display:block;color:var(--soft);font-size:13px}
+.foot{color:var(--soft);font-size:13px;margin-top:18px}
+button,select,input[type=search],textarea{font:500 14px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:7px 12px}
+button{cursor:pointer}button:hover{border-color:var(--ink)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.toolbar input[type=search]{flex:1 1 200px}
+.progress{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.progress div{background:var(--panel);padding:14px 16px;display:grid;gap:4px}
+.progress b{font:700 30px/1 "Inter Tight",sans-serif}
+.progress span{color:var(--soft);font-size:13px}
+meter{width:100%;height:10px}
+.releve{display:grid;gap:12px;margin-top:20px}
+.rub{background:var(--panel);border:1px solid var(--line);padding:14px 16px;display:grid;gap:8px}
+.rub label{display:grid;gap:2px}
+textarea{width:100%;resize:vertical;font-weight:400}
+ol.timeline{list-style:none;padding:0;margin:22px 0 0;border-left:3px solid var(--ink)}
+ol.timeline li{background:var(--panel);border:1px solid var(--line);margin:0 0 12px 18px;padding:12px 16px;position:relative}
+ol.timeline li::before{content:"";position:absolute;left:-27px;top:16px;width:12px;height:12px;background:var(--red);border-radius:50%}
+ol.timeline p{margin:4px 0}
+ol.timeline small{color:var(--soft)}
+#chrono h3{margin-top:28px}
+dl.roles{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:var(--panel);border:1px solid var(--line);padding:14px 18px;margin-top:12px}
+dl.roles dt{font-weight:600}dl.roles dd{margin:0;color:var(--soft)}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.row,.row.item{grid-template-columns:28px minmax(0,1fr)}.row>:nth-child(n+3),.row .st,.row .code{grid-column:2}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="brand">Peak Readiness</span><span class="date" id="today"></span>
+  <nav class="tabs" aria-label="Vues"></nav>
+</div></header>
+<main>
+  <section class="view" id="veille"></section>
+  <section class="view" id="releve" hidden></section>
+  <section class="view" id="checklists" hidden></section>
+  <section class="view" id="chrono" hidden></section>
+</main>
+<script src="data.js"></script>
+<script src="veille.config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
