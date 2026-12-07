@@ -65,6 +65,14 @@ Construit à partir d'une expérience réelle de Head of Platform pendant un pic
 
 Le playbook indique ce que les sources ne disent pas : aucun seuil d'arrêt chiffré publié pour les tests de charge, des chiffres de bots qui viennent tous d'éditeurs, peu de sources sur la cohabitation avec un ancien hébergeur. Certaines références normatives (PCI DSS, OWASP, guides de durcissement) sont marquées « non revérifié » : relis-les avant de t'en servir comme exigence.
 
+## Sécurité
+
+**[Rapport d'audit de sécurité (PDF)](docs/securite/audit-securite-2026-12.pdf)**, décembre 2026 : audit en boîte blanche de ce projet et de son projet jumeau, de la cartographie de la surface d'attaque jusqu'au contre-test des corrections.
+
+- 0 vulnérabilité critique ou haute, 0 injection XSS aboutie sur 13 tentatives.
+- 10 constats (1 moyen, 5 faibles, 4 informatifs), dont 6 corrigés ou atténués : revalidation du stockage navigateur, CSP, actions GitHub épinglées par empreinte, permissions CI au plus juste, branche principale protégée.
+- Une section décrit la démarche pour une version avec serveur, cloud et Kubernetes.
+
 ## Licence
 
 © 2026 Barbara Teslar, seule propriétaire de ce projet.
