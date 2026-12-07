@@ -21,14 +21,15 @@
     return n;
   }
   const safe = u => typeof u === "string" && /^https:\/\//.test(u) ? u : null;
-  const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (_) { return d; } };
+  // Stockage partagé par tous les sites de la même origine : on n'accepte qu'un objet simple.
+  const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" && !Array.isArray(v) ? v : d; } catch (_) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
   const link = (label, url, cls) => safe(url) ? el("a", { href: url, target: "_blank", rel: "noopener", class: cls, text: label }) : el("span", { class: cls, text: label });
 
   /* ---------- onglets ---------- */
   const tabs = [["veille", "Veille du jour"], ["releve", "Tableau de relève"], ["checklists", "Checklists"], ["chrono", "Chronologie"]];
   function route() {
-    const h = location.hash.slice(1) || "veille";
+    const w = location.hash.slice(1), h = tabs.some(([id]) => id === w) ? w : "veille";
     document.querySelectorAll("nav.tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.v === h ? "page" : "false"));
     document.querySelectorAll("main > section.view").forEach(s => s.hidden = s.id !== h);
   }
