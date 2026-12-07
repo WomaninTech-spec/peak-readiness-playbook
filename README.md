@@ -1,5 +1,7 @@
 # Peak Readiness Playbook
 
+**Application en ligne : https://womanintech-spec.github.io/peak-readiness-playbook/** · [Lire le playbook](docs/PLAYBOOK.md) · [Checklist sécurité](docs/SECURITY-CHECKLIST.md)
+
 Un playbook complet et une application de pilotage pour préparer une équipe plateforme (Platform, DevOps, SRE) à un pic de charge de type Black Friday et Cyber Monday : de la prévision de capacité six mois avant jusqu'au retex quatre semaines après, avec une checklist sécurité exhaustive.
 
 Construit à partir d'une expérience réelle de Head of Platform pendant un pic de fin d'année (SaaS de gestion de commandes pour le retail, Kubernetes sur Google Cloud, observabilité Datadog, ancien hébergeur encore actif), puis consolidé par une recherche documentaire sur les pratiques publiées par Google SRE, Google Cloud, Shopify, Zalando, Meta, PagerDuty, incident.io, Cloudflare, OWASP, Verizon DBIR et d'autres. Toutes les données d'exemple sont fictives.
